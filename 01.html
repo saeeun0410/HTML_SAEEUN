@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 EXIT STRATEGY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1>EXIT STRATEGY</h1>
+    </div>
+    <div class="info-panel">
+        <div class="d-day" id="dday">D-DAY</div>
+        <div class="clock" id="clock">00:00:00</div>
+    </div>
+</header>
+
+<div class="main-container">
+    <!-- Desktop Sidebar -->
+    <div class="sidebar desktop-only" id="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-nav">
+                <button class="sidebar-nav-btn active" data-page="schedule">📅 시간표</button>
+                <button class="sidebar-nav-btn" data-page="checklist">✅ 체크리스트</button>
+                <button class="sidebar-nav-btn" data-page="dashboard">📊 대시보드</button>
+            </div>
+            
+            <h2>🏋️ 근력 루틴</h2>
+            
+            <div class="routine-section">
+                <div class="routine-title">1. 워밍업 (5분)</div>
+                <div class="routine-desc">전신 스트레칭 or 제자리 뛰기</div>
+                <div class="routine-tip">💡 몸에 열만 살짝 내기</div>
+            </div>
+            
+            <div class="routine-section">
+                <div class="routine-title">2. 하체</div>
+                <div class="routine-desc">덤벨 스쿼트 (10kg x 2)</div>
+                <div class="routine-detail">3세트 x 15회 (휴식 1분 30초)</div>
+                <div class="routine-tip">💡 3초 버티며 천천히 내려가기</div>
+                
+                <div class="routine-desc" style="margin-top: 8px;">덤벨 런지 (10kg x 2 or 맨몸)</div>
+                <div class="routine-detail">3세트 x 양발 15회</div>
+                <div class="routine-tip">💡 힘들면 맨몸, 상체 꼿꼿이</div>
+            </div>
+            
+            <div class="routine-section">
+                <div class="routine-title">3. 가슴</div>
+                <div class="routine-desc">플로어 덤벨 프레스 (10kg x 2)</div>
+                <div class="routine-detail">3세트 x 10~12회 (휴식 1분)</div>
+                <div class="routine-tip">💡 가슴 천장으로 내밀기</div>
+                
+                <div class="routine-desc" style="margin-top: 8px;">플로어 스퀴즈 프레스 (10kg x 2)</div>
+                <div class="routine-detail">3세트 x 15회</div>
+                <div class="routine-tip">💡 덤벨 꽉 붙여서 가슴 조이기</div>
+            </div>
+            
+            <div class="routine-section">
+                <div class="routine-title">4. 등</div>
+                <div class="routine-desc">덤벨 로우 (10kg x 2)</div>
+                <div class="routine-detail">3세트 x 15회 (휴식 1분)</div>
+                <div class="routine-tip">💡 팔꿈치를 등 뒤로 보내기</div>
+            </div>
+            
+            <div class="routine-section">
+                <div class="routine-title">5. 어깨 & 팔</div>
+                <div class="routine-desc">덤벨 숄더 프레스 (10kg)</div>
+                <div class="routine-detail">3세트 x 8~12회</div>
+                <div class="routine-tip">💡 힘들면 5kg로 변경</div>
+                
+                <div class="routine-desc" style="margin-top: 8px;">해머 컬 + 오버헤드 익스텐션</div>
+                <div class="routine-detail">각 2세트 x 10~12회</div>
+                <div class="routine-tip">💡 반동 금지, 근육 힘으로만</div>
+            </div>
+            
+            <div class="routine-section">
+                <div class="routine-title">6. 피니셔</div>
+                <div class="routine-desc">푸쉬업 (실패까지)</div>
+                <div class="routine-detail">1세트 x 끝까지</div>
+                
+                <div class="routine-desc" style="margin-top: 8px;">복근 운동 (15분)</div>
+                <div class="routine-detail">크런치, 레그레이즈 등</div>
+                <div class="routine-tip">💡 허리 뜨지 않게 배꼽 누르기</div>
+            </div>
+            
+            <h2 class="cardio-title">🏃 유산소 루틴</h2>
+            <div class="routine-section cardio-section">
+                <div class="routine-desc">5km 러닝</div>
+                <div class="routine-detail">심박수 170+ 유지</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-wrapper">
+        <!-- 시간표 페이지 -->
+        <div class="page active" id="page-schedule">
+            <div class="table-area">
+                <table id="schedule-table">
+                    <thead>
+                        <tr>
+                            <th class="time-col">TIME</th>
+                            <th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 체크리스트 페이지 -->
+        <div class="page" id="page-checklist">
+            <div class="checklist-container">
+                <div class="checklist-header">
+                    <button class="week-nav" id="prev-week">◀</button>
+                    <h2 id="week-display">2026년 1월 2주차</h2>
+                    <button class="week-nav" id="next-week">▶</button>
+                </div>
+                <div id="checklist-content"></div>
+            </div>
+        </div>
+
+        <!-- 대시보드 페이지 -->
+        <div class="page" id="page-dashboard">
+            <div class="dashboard-container">
+                <h2>📊 성실도 대시보드</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-label">토익 완료율</div>
+                        <div class="stat-value" id="stat-toeic">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-label">운동 완료율</div>
+                        <div class="stat-value" id="stat-workout">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-label">포폴 완료율</div>
+                        <div class="stat-value" id="stat-portfolio">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-label">총 성실도</div>
+                        <div class="stat-value" id="stat-total">0%</div>
+                    </div>
+                </div>
+                <div class="memo-section">
+                    <h3>📝 최근 메모</h3>
+                    <div id="recent-memos"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 운동루틴 페이지 (모바일 전용) -->
+        <div class="page" id="page-routine">
+            <div class="routine-container">
+                <h2>🏋️ 근력 루틴</h2>
+                
+                <div class="routine-section">
+                    <div class="routine-title">1. 워밍업 (5분)</div>
+                    <div class="routine-desc">전신 스트레칭 or 제자리 뛰기</div>
+                    <div class="routine-tip">💡 몸에 열만 살짝 내기</div>
+                </div>
+                
+                <div class="routine-section">
+                    <div class="routine-title">2. 하체</div>
+                    <div class="routine-desc">덤벨 스쿼트 (10kg x 2)</div>
+                    <div class="routine-detail">3세트 x 15회 (휴식 1분 30초)</div>
+                    <div class="routine-tip">💡 3초 버티며 천천히 내려가기</div>
+                    
+                    <div class="routine-desc" style="margin-top: 8px;">덤벨 런지 (10kg x 2 or 맨몸)</div>
+                    <div class="routine-detail">3세트 x 양발 15회</div>
+                    <div class="routine-tip">💡 힘들면 맨몸, 상체 꼿꼿이</div>
+                </div>
+                
+                <div class="routine-section">
+                    <div class="routine-title">3. 가슴</div>
+                    <div class="routine-desc">플로어 덤벨 프레스 (10kg x 2)</div>
+                    <div class="routine-detail">3세트 x 10~12회 (휴식 1분)</div>
+                    <div class="routine-tip">💡 가슴 천장으로 내밀기</div>
+                    
+                    <div class="routine-desc" style="margin-top: 8px;">플로어 스퀴즈 프레스 (10kg x 2)</div>
+                    <div class="routine-detail">3세트 x 15회</div>
+                    <div class="routine-tip">💡 덤벨 꽉 붙여서 가슴 조이기</div>
+                </div>
+                
+                <div class="routine-section">
+                    <div class="routine-title">4. 등</div>
+                    <div class="routine-desc">덤벨 로우 (10kg x 2)</div>
+                    <div class="routine-detail">3세트 x 15회 (휴식 1분)</div>
+                    <div class="routine-tip">💡 팔꿈치를 등 뒤로 보내기</div>
+                </div>
+                
+                <div class="routine-section">
+                    <div class="routine-title">5. 어깨 & 팔</div>
+                    <div class="routine-desc">덤벨 숄더 프레스 (10kg)</div>
+                    <div class="routine-detail">3세트 x 8~12회</div>
+                    <div class="routine-tip">💡 힘들면 5kg로 변경</div>
+                    
+                    <div class="routine-desc" style="margin-top: 8px;">해머 컬 + 오버헤드 익스텐션</div>
+                    <div class="routine-detail">각 2세트 x 10~12회</div>
+                    <div class="routine-tip">💡 반동 금지, 근육 힘으로만</div>
+                </div>
+                
+                <div class="routine-section">
+                    <div class="routine-title">6. 피니셔</div>
+                    <div class="routine-desc">푸쉬업 (실패까지)</div>
+                    <div class="routine-detail">1세트 x 끝까지</div>
+                    
+                    <div class="routine-desc" style="margin-top: 8px;">복근 운동 (15분)</div>
+                    <div class="routine-detail">크런치, 레그레이즈 등</div>
+                    <div class="routine-tip">💡 허리 뜨지 않게 배꼽 누르기</div>
+                </div>
+                
+                <h2 class="cardio-title" style="margin-top: 30px;">🏃 유산소 루틴</h2>
+                <div class="routine-section cardio-section">
+                    <div class="routine-desc">5km 러닝</div>
+                    <div class="routine-detail">심박수 170+ 유지</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav mobile-only">
+    <button class="nav-item active" data-page="schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">시간표</span>
+    </button>
+    <button class="nav-item" data-page="checklist">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">체크</span>
+    </button>
+    <button class="nav-item" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">대시보드</span>
+    </button>
+    <button class="nav-item" data-page="routine">
+        <span class="nav-icon">💪</span>
+        <span class="nav-label">루틴</span>
+    </button>
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
